@@ -1,0 +1,69 @@
+import ExpressionParserBuilder from "./ExpressionParserBuilder.js";
+import LiteralExpression from "./LiteralExpression.js";
+import AddExpression from "./AddExpression.js";
+import SubExpression from "./SubExpression.js";
+
+function main() {
+    const input = process.argv.at(2);
+    if (!input) {
+        throw new Error("Input not provided");
+    }
+
+    const parser = ExpressionParserBuilder.preset()
+        .with_operation("u+", {
+            handler: value => new AddExpression(new LiteralExpression(0), value),
+            extractor: expressions => {
+                const value = expressions.pop();
+
+                return [value];
+            },
+            precedence: 3,
+            associativity: "left",
+        })
+        .with_operation("u-", {
+            handler: value => new SubExpression(new LiteralExpression(0), value),
+            extractor: expressions => {
+                const value = expressions.pop();
+
+                return [value];
+            },
+            precedence: 3,
+            associativity: "left",
+        })
+        .with_operation("+", {
+            handler: (lhs, rhs) => new AddExpression(lhs, rhs),
+            extractor: expressions => {
+                const rhs = expressions.pop();
+                const lhs = expressions.pop();
+
+                return [lhs, rhs];
+            },
+            precedence: 6,
+            associativity: "left",
+        })
+        .with_operation("-", {
+            handler: (lhs, rhs) => new SubExpression(lhs, rhs),
+            extractor: expressions => {
+                const rhs = expressions.pop();
+                const lhs = expressions.pop();
+
+                return [lhs, rhs];
+            },
+            precedence: 6,
+            associativity: "left",
+        })
+        .build();
+
+    const tokens = parser.tokenize(input);
+    const expression = parser.parse(tokens);
+    const result = expression.evaluate();
+
+    console.log(result);
+}
+
+try {
+    main();
+} catch (error) {
+    console.log(error.message);
+}
+

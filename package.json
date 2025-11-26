@@ -1,0 +1,20 @@
+{
+  "name": "calculator",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/ovalkonia/devops#readme",
+  "bugs": {
+    "url": "https://github.com/ovalkonia/devops/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ovalkonia/devops.git"
+  },
+  "license": "MIT",
+  "author": "ovalkonia <ovalkonia@gmail.com>",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node ./index.js"
+  }
+}
