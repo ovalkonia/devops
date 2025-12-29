@@ -15,6 +15,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "lint": "eslint ./",
     "test": "node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js",
     "docs": "jsdoc -c ./jsdoc.config.json",
     "start": "node ./index.js"
