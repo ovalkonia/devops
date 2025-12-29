@@ -14,7 +14,7 @@ export default class ExpressionParser {
         const unary = input
             .replace(/\s+/g, "")
             .replace(/(?<![\d)!])\+/g, "u+")
-            .replace(/(?<![\d)!])\-/g, "u-");
+            .replace(/(?<![\d)!])-/g, "u-");
         const operations = Object.keys(this.operations)
             .map(op => op.replace(/[-[\]/{}()*+?.\\^$|]/g, '\\$&'))
             .join('|');
