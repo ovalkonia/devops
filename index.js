@@ -6,6 +6,8 @@ import ExpressionParserBuilder from "./ExpressionParserBuilder.js";
 import LiteralExpression from "./LiteralExpression.js";
 import AddExpression from "./AddExpression.js";
 import SubExpression from "./SubExpression.js";
+import MulExpression from "./MulExpression.js";
+import DivExpression from "./DivExpression.js";
 
 /**
  * Main entry point for the calculator CLI application.
@@ -40,6 +42,28 @@ function main() {
                 return [value];
             },
             precedence: 3,
+            associativity: "left",
+        })
+        .with_operation("*", {
+            handler: (lhs, rhs) => new MulExpression(lhs, rhs),
+            extractor: expressions => {
+                const rhs = expressions.pop();
+                const lhs = expressions.pop();
+
+                return [lhs, rhs];
+            },
+            precedence: 5,
+            associativity: "left",
+        })
+        .with_operation("/", {
+            handler: (lhs, rhs) => new DivExpression(lhs, rhs),
+            extractor: expressions => {
+                const rhs = expressions.pop();
+                const lhs = expressions.pop();
+
+                return [lhs, rhs];
+            },
+            precedence: 5,
             associativity: "left",
         })
         .with_operation("+", {
