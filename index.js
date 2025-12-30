@@ -1,8 +1,20 @@
+/**
+ * @module index
+ */
+
 import ExpressionParserBuilder from "./ExpressionParserBuilder.js";
 import LiteralExpression from "./LiteralExpression.js";
 import AddExpression from "./AddExpression.js";
 import SubExpression from "./SubExpression.js";
 
+/**
+ * Main entry point for the calculator CLI application.
+ * Parses command-line input, evaluates the mathematical expression, and prints the result.
+ *
+ * @function main
+ * @memberof module:index
+ * @throws {Error} If no input is provided via command-line arguments.
+ */
 function main() {
     const input = process.argv.at(2);
     if (!input) {
